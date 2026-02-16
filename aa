@@ -1,1 +1,26 @@
-hi
+rowstoreturn =
+    if AllorSmall = "A" then
+        Value.NativeQuery(
+            vw_fact_main_sheet_currency,
+            "
+            SELECT *
+            FROM vision.vw_fact_main_sheet_currency
+            WHERE dt_effective_date >= '2025-01-01'
+              AND dt_effective_date <  '2026-01-01'
+            ",
+            null,
+            [EnableFolding=true]
+        )
+    else
+        Value.NativeQuery(
+            vw_fact_main_sheet_currency,
+            "
+            SELECT *
+            FROM vision.vw_fact_main_sheet_currency
+            WHERE dt_effective_date >= '2025-01-01'
+              AND dt_effective_date <  '2026-01-01'
+            LIMIT 1000
+            ",
+            null,
+            [EnableFolding=true]
+        ),
